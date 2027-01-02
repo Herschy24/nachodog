@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saturday</title>
+<meta name="claude:search" content="A coming soon page called Saturday. The words Coming Soon spin in Comic Sans in 3D, black and white with grey shading,, with a line inviting golf partner requests by DM.">
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:#fff;color:#000;font-family:"Comic Sans MS","Comic Sans","Comic Neue",cursive;font-weight:700;text-align:center;overflow:hidden}
+main{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4vmin}
+h1{margin:0;width:90vmin;height:50vmin;display:grid;place-items:center;font-size:16vmin;line-height:1.05;perspective:160vmin}
+.spin{display:grid;transform-style:preserve-3d;animation:spin 3s linear infinite;filter:none}
+.spin span{grid-area:1/1;transform:translateZ(calc(var(--z)*.35vmin));color:#999}
+.spin .face{color:#000;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.spin .front{transform:translateZ(3.2vmin)}
+p{margin:0 16px;padding:10px 20px;background:#fff;border:3px solid #000;border-radius:999px;box-shadow:5px 5px 0 #5f6672;font-size:clamp(20px,5vmin,36px);text-wrap:balance}
+@keyframes spin{from{transform:rotateY(-90deg)}to{transform:rotateY(90deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:12s}}
+canvas{position:fixed;top:0;left:0;z-index:-1}
+body{background:transparent}
+html{background:#fff}
+</style>
+</head>
+<body>
+<main>
+  <h1><div class="spin"><span style="--z:-8;color:#999" aria-hidden="true">Coming<br>Soon</span><span style="--z:-7;color:#777" aria-hidden="true">Coming<br>Soon</span><span style="--z:-6;color:#999" aria-hidden="true">Coming<br>Soon</span><span style="--z:-5;color:#777" aria-hidden="true">Coming<br>Soon</span><span style="--z:-4;color:#999" aria-hidden="true">Coming<br>Soon</span><span style="--z:-3;color:#777" aria-hidden="true">Coming<br>Soon</span><span style="--z:-2;color:#999" aria-hidden="true">Coming<br>Soon</span><span style="--z:-1;color:#777" aria-hidden="true">Coming<br>Soon</span><span style="--z:0;color:#999" aria-hidden="true">Coming<br>Soon</span><span style="--z:1;color:#777" aria-hidden="true">Coming<br>Soon</span><span style="--z:2;color:#999" aria-hidden="true">Coming<br>Soon</span><span style="--z:3;color:#777" aria-hidden="true">Coming<br>Soon</span><span style="--z:4;color:#999" aria-hidden="true">Coming<br>Soon</span><span style="--z:5;color:#777" aria-hidden="true">Coming<br>Soon</span><span style="--z:6;color:#999" aria-hidden="true">Coming<br>Soon</span><span style="--z:7;color:#777" aria-hidden="true">Coming<br>Soon</span><span style="--z:8;color:#999" aria-hidden="true">Coming<br>Soon</span><span class="face front">Coming<br>Soon</span></div></h1>
+  <p>DM for golf partner request</p>
+</main>
+<canvas id="dots" aria-hidden="true"></canvas>
+<script>
+// New random dots on every visit
+(function(){
+  var c=document.getElementById('dots'), lastW=0;
+  function draw(){
+    var w=innerWidth, h=Math.max(innerHeight,screen.height), r=window.devicePixelRatio||1;
+    if(w===lastW && h<=parseInt(c.style.height)) return;
+    lastW=w; c.width=w*r; c.height=h*r; c.style.width=w+'px'; c.style.height=h+'px';
+    var x=c.getContext('2d'); x.scale(r,r); x.fillStyle='#5f6672';
+    for(var i=0,n=Math.round(w*h/450);i<n;i++){
+      x.beginPath(); x.arc(Math.random()*w, Math.random()*h, 0.5+Math.pow(Math.random(),2)*3, 0, 7); x.fill();
+    }
+  }
+  draw(); addEventListener('resize',draw);
+})();
+</script>
+</body>
+</html>
